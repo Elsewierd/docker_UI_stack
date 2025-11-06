@@ -1,0 +1,24 @@
+
+
+services:
+  portainer:
+    name: portainer
+    image: portainer/portainer-ce:latest
+    env-file: # overrides in descending order
+      - path: ../environments/portainer.env
+        required: true
+      - path: ../environments/stack.env
+        required: true
+      - path: ../environments/portainer.env.dev
+        required: false
+      - path: ../environments/stack.env.dev
+        required: false
+    network:
+      external:
+        - $NETWORK
+    port:
+      - $PORT
+    volumes:
+      - $CONFIG/portainer:/data
+      - /var/run/docker.sock:/var/run/docker.sock
+    restart: unless-stopped

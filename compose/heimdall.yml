@@ -1,0 +1,29 @@
+
+
+services:
+  heimdall:
+    name: heimdall
+    image: lscr.io/linuxserver/heimdall:latest
+    env-file: # overrides in descending order
+      - path: ../environments/heimdall.env
+        required: true
+      - path: ../environments/stack.env
+        required: true
+      - path: ../environments/heimdall.env.dev
+        required: false
+      - path: ../environments/stack.env.dev
+        required: false
+    enviroment:
+      - PUID=$PUID
+      - PGID=$PGID
+      - TZ=$TZ
+      - ALLOW_INTERNAL_REQUESTS=$INT_REQ
+    network:
+      external:
+        - $NETWORK
+    port:
+      - $PORT
+      - $SECURE_PORT
+    volumes:
+      - $CONFIG/heimdall:/config
+    restart: always
